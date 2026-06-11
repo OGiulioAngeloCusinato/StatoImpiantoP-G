@@ -1,0 +1,12 @@
+# DLL proprietarie (non vanno in repository)
+*.dll
+*.DLL
+
+# Cache Python
+__pycache__/
+*.pyc
+*.pyo
+
+# File di configurazione locali (contengono percorsi specifici della macchina)
+*.cfg.local
+*.json.local

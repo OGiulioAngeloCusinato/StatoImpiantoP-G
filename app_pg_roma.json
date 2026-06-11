@@ -1,0 +1,67 @@
+{
+    "section": "SEZ1",
+    "endpoint": "http://localhost:3000",
+
+    "outputs": {
+        "localState": {
+            "comment": "Stato sezione (EDA codice 670) — valori: 30/31/34/35",
+            "type": "double",
+            "addr": "\\\\localhost\\engine\\localState"
+        },
+        "operatingState": {
+            "comment": "Stato finale con override manutenzione (33)",
+            "type": "double",
+            "addr": "\\\\localhost\\engine\\operatingState"
+        },
+        "statoMotore1": {
+            "comment": "Stato motore 1 (EDA codice 671)",
+            "type": "double",
+            "addr": "\\\\localhost\\engine\\statoMotore1"
+        },
+        "statoMotore2": {
+            "comment": "Stato motore 2 (EDA codice 672)",
+            "type": "double",
+            "addr": "\\\\localhost\\engine\\statoMotore2"
+        },
+        "statoMotore3": {
+            "comment": "Stato motore 3 (EDA codice 673)",
+            "type": "double",
+            "addr": "\\\\localhost\\engine\\statoMotore3"
+        },
+        "maintenance": {
+            "comment": "INPUT: bit manutenzione — se True, operatingState diventa 33",
+            "type": "bool",
+            "addr": "\\\\localhost\\engine\\maintenance"
+        }
+    },
+
+    "motors": [
+        {
+            "name": "Motore 1",
+            "marcia":   { "type": "bool",   "addr": "\\\\localhost\\ADAM5000_D1_S3\\DI_04" },
+            "allarme":  { "type": "bool",   "addr": "\\\\localhost\\ADAM5000_D1_S3\\DI_05" },
+            "anomalia": { "type": "bool",   "addr": "\\\\localhost\\ADAM5000_D1_S3\\DI_06" },
+            "carico":   { "type": "double", "addr": "\\\\localhost\\ADAM5000_AI_S1\\AI_02" },
+            "caricoSoglia": 20.0,
+            "caricoRitardo": 30
+        },
+        {
+            "name": "Motore 2",
+            "marcia":   { "type": "bool",   "addr": "\\\\localhost\\ADAM5000_D1_S3\\DI_07" },
+            "allarme":  { "type": "bool",   "addr": "\\\\localhost\\ADAM5000_D1_S3\\DI_08" },
+            "anomalia": { "type": "bool",   "addr": "\\\\localhost\\ADAM5000_D1_S3\\DI_09" },
+            "carico":   { "type": "double", "addr": "\\\\localhost\\ADAM5000_AI_S1\\AI_03" },
+            "caricoSoglia": 20.0,
+            "caricoRitardo": 30
+        },
+        {
+            "name": "Motore 3",
+            "marcia":   { "type": "bool",   "addr": "\\\\localhost\\ADAM5000_D1_S3\\DI_10" },
+            "allarme":  { "type": "bool",   "addr": "\\\\localhost\\ADAM5000_D1_S3\\DI_11" },
+            "anomalia": { "type": "bool",   "addr": "\\\\localhost\\ADAM5000_D1_S3\\DI_12" },
+            "carico":   { "type": "double", "addr": "\\\\localhost\\ADAM5000_AI_S1\\AI_04" },
+            "caricoSoglia": 20.0,
+            "caricoRitardo": 30
+        }
+    ]
+}
