@@ -24,9 +24,8 @@ MEMORIA = {
     # Manutenzione
     "\\\\localhost\\engine\\maintenance": False,
 
-    # Uscite
-    "\\\\localhost\\engine\\localState":     34.0,
-    "\\\\localhost\\engine\\operatingState": 34.0,
+    # Uscita
+    "\\\\localhost\\SME\\Sezione": 34.0,
 }
 
 

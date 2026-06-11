@@ -32,8 +32,7 @@ INGRESSI = [
 ]
 
 USCITE = [
-    ("Stato Sezione", "\\\\localhost\\engine\\localState",     'double'),
-    ("Stato Finale",  "\\\\localhost\\engine\\operatingState", 'double'),
+    ("Stato Sezione", "\\\\localhost\\SME\\Sezione", 'double'),
 ]
 
 

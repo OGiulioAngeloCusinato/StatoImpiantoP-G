@@ -28,8 +28,7 @@ ADDR_BYPASS_M3  = "\\\\localhost\\ADAM5000_DI_S3\\DI_15"
 ADDR_CARICO_M3  = "\\\\localhost\\ADAM5000_AI_S1\\AI_04"
 
 ADDR_MANUTENZIONE  = "\\\\localhost\\engine\\maintenance"
-ADDR_STATO_SEZIONE = "\\\\localhost\\engine\\localState"
-ADDR_STATO_FINALE  = "\\\\localhost\\engine\\operatingState"
+ADDR_STATO_SEZIONE = "\\\\localhost\\SME\\Sezione"
 
 SOGLIA_M1 = 20.0
 SOGLIA_M2 = 20.0
@@ -54,7 +53,6 @@ sv_carico_m3  = SV(ADDR_CARICO_M3,  'double')
 
 sv_manutenzione  = SV(ADDR_MANUTENZIONE,  'bool')
 sv_stato_sezione = SV(ADDR_STATO_SEZIONE, 'double')
-sv_stato_finale  = SV(ADDR_STATO_FINALE,  'double')
 
 
 # =============================================================================
@@ -176,7 +174,6 @@ while True:
         stato_finale = MANUTENZIONE if manutenzione else stato_sezione
 
         sv_stato_sezione.v = float(stato_sezione)
-        sv_stato_finale.v  = float(stato_finale)
 
         ora = datetime.now().strftime('%H:%M:%S')
         print(

@@ -47,7 +47,7 @@ ADDR_BYPASS_M3  = "\\\\localhost\\ADAM5000_DI_S3\\DI_15"
 ADDR_CARICO_M3  = "\\\\localhost\\ADAM5000_AI_S1\\AI_04"
 
 # --- Uscita ---
-ADDR_STATO_SEZIONE = "\\\\localhost\\engine\\localState"      # stato sezione (codice EDA 117)
+ADDR_STATO_SEZIONE = "\\\\localhost\\SME\\Sezione"            # stato sezione (codice EDA 117)
 
 # --- Soglia minimo tecnico (%) ---
 # Sotto questa soglia il motore è considerato in transitorio.
