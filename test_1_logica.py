@@ -261,6 +261,55 @@ controlla("B15 — [02/11/2016 09:00] M1=1417KW bypass, M2=0, M3=23KW fermo", r,
 
 
 # =============================================================================
+# BLOCCO C — Assenza dati da ADAM5000 (nessun segnale dalla morsettiera)
+#
+# Quando i moduli ADAM5000 non sono collegati o non inviano dati,
+# le NI Shared Variable restituiscono i valori di default:
+#   bool   -> False (0)
+#   double -> 0.0
+#
+# Comportamento atteso: tutti i motori vanno in FERMO (34)
+# perche' marcia=False -> NOT marcia = True -> FERMO.
+# Stato sezione = FERMO (34). Comportamento CORRETTO e SICURO:
+# dati emissivi esclusi quando non si conosce lo stato reale.
+# =============================================================================
+
+titolo("C — Assenza dati ADAM5000: tutti i segnali a default (0 / False)")
+
+r, _ = calcola_stato_motore(False, False, 0.0, SOGLIA, 0)
+controlla("C1 — Motore con tutti i segnali a zero (default NI SV)",
+    r, FERMO,
+    "marcia=False (default bool) -> FERMO. "
+    "bypass=False e carico=0.0 non vengono nemmeno guardati.")
+
+r = calcola_stato_sezione(FERMO, FERMO, FERMO)
+controlla("C2 — Tutti e 3 i motori senza dati -> sezione",
+    r, FERMO,
+    "Tutti FERMO -> sezione = FERMO (34). "
+    "Comportamento sicuro: EDA esclude i dati emissivi.")
+
+titolo("C — Dati parziali: alcuni motori senza segnale, altri operativi")
+
+r_m1, _ = calcola_stato_motore(True,  False, 80.0, SOGLIA, 30)  # M1 operativo
+r_m2, _ = calcola_stato_motore(False, False,  0.0, SOGLIA,  0)  # M2 senza dati
+r_m3, _ = calcola_stato_motore(False, False,  0.0, SOGLIA,  0)  # M3 senza dati
+r = calcola_stato_sezione(r_m1, r_m2, r_m3)
+controlla("C3 — M1 operativo (80%), M2 e M3 senza dati (default 0)",
+    r, NORMALE,
+    "M1=NORMALE, M2=FERMO, M3=FERMO -> sezione NORMALE. "
+    "Un motore in marcia e' sufficiente per la sezione normale.")
+
+r_m1, _ = calcola_stato_motore(False, False, 0.0, SOGLIA, 0)   # M1 senza dati
+r_m2, _ = calcola_stato_motore(True,  False, 5.0, SOGLIA, 0)   # M2 in avvio (carico basso)
+r_m3, _ = calcola_stato_motore(False, False, 0.0, SOGLIA, 0)   # M3 senza dati
+r = calcola_stato_sezione(r_m1, r_m2, r_m3)
+controlla("C4 — M1 senza dati, M2 in avvio (carico basso), M3 senza dati",
+    r, TRANSITORIO,
+    "M1=FERMO, M2=TRANSITORIO (carico basso), M3=FERMO -> sezione TRANSITORIO. "
+    "Il transitorio di M2 fa scattare la sezione.")
+
+
+# =============================================================================
 # RIEPILOGO
 # =============================================================================
 
